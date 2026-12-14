@@ -28,7 +28,7 @@ Default installation:
 - Keep `.ai/` ignored. A durable in-repo copy of reports is ignored while a run is open and committed after `pr` (see the delivery guide). Create lessons/landmines only for useful observed knowledge.
 - Install the optional agent briefs only for roles that will actually be used. On Claude they live in `.claude/agents/`; other hosts use their native mechanism.
 
-Use `harness.md` only when repeated external dispatches justify automation and the platform supports it. Use `tooling.md` only for an actual tooling audit/install request. Neither is a prerequisite for ordinary daily use. Existing instructions and risk routing govern subsequent work.
+Install `team.md`, `review-policy.md` and `operations.md` only when the user runs, or asks to run, several agent sessions on the project; adapt their lane table and owner-decides list to the project instead of copying the examples. Use `harness.md` only when repeated external dispatches justify automation and the platform supports it. Use `tooling.md` only for an actual tooling audit/install request. Neither is a prerequisite for ordinary daily use. Existing instructions and risk routing govern subsequent work.
 
 ## 4. Validate and hand off
 

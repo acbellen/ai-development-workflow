@@ -12,6 +12,8 @@ Use the lightest path that fits. Repo conventions and explicit human instruction
 
 Risk wins over line count: disabling authorization or backups is gated even in one line. Trace callers and the user path when consequences are unclear. Pure spelling/link fixes in guides may be quick; changed agent permissions or evidence rules need independent review.
 
+Repos running several agent sessions add a review tier (SENSITIVE / Behaviour / Skip) on top of the path to pick the reviewer, effort and round cap; see `docs/ai/review-policy.md` when installed.
+
 For a narrow risky fix with an obvious established solution, a short combined plan and `--skip spec_review` suffice; record why no architectural decision needs cross-checking. Whole features, architecture, migrations, and new public contracts get spec review. Urgency can reduce scope, not essential verification.
 
 The adopted routing explicitly replaces plugin-mandated brainstorming interviews, design-approval pauses, formal plans, and blanket TDD for quick/standard work. Keep proportionate checks and regression coverage for changed non-trivial behavior. On gated work, invoke relevant planning skills only within the plan step and reuse its artifacts. Existing authorization remains valid; ask only for consequential missing decisions or actions outside it.

@@ -4,24 +4,36 @@ This is my personal starting point, separate from the workflow's general rules. 
 
 These names describe preferences carried over from my working setup, not verified current availability, exact invocation ids, pricing, or benchmark rankings. Resolve actual models and account access when used, and record them in the target repo's `docs/ai/vendors.md`.
 
-| Role | My preferred route | Why / when |
-| ---- | ------------------ | ---------- |
-| Orchestration and normal planning | Claude Opus | Interactive planning, decisions, state, and direct dispatch |
-| Optional delegated planning | Planning worker; Fable when available and useful | Independent exploration for substantial work; not every task |
-| Spec review | Grok via Cursor; example preference: Grok 4.7 standard, high effort | Challenge architecture, assumptions, acceptance criteria, and scope |
-| Implementation, default lane | Composer via Cursor; example preference: Composer 2.5 standard | Any task the plan judges it sufficient for: mechanical change, decisive check. Fast, and on a separate allowance |
-| Implementation, stronger lane | Claude subagent in the same worktree: Sonnet by default, Opus when the plan flags the task as genuinely hard | Chosen per task by the planner: the riskiest task, design judgment, cross-cutting change, auth/payment/data/migration paths |
-| Code review | Codex; example preference: Codex 6.1 Sol, medium effort | Independent review and focused verification of fixes |
+## Roles (as of 2026-12-14)
 
-I favor Composer partly because the Cursor allowance available to me has provided a separate, larger budget pool. That is an account-specific reason, not a claim that it is universally cheapest or best. I use standard Cursor implementation ids rather than `-fast`. Change that setting if your own measured results justify it.
+Swap any vendor for your own; the roles and the order are the part worth keeping. Review tiers and the reviewer order are defined in [review-policy.md](review-policy.md).
 
-My fallback order:
+| Role | My route | Effort / when |
+| ---- | -------- | ------------- |
+| Orchestration, planning, lane sessions | Claude Opus | All lanes stay on the strong model; they hand mechanical work to sub-agents |
+| Mid sub-agent | Claude Sonnet | One task of a reviewed plan, tests, docs, research; medium effort for implementation, low for mechanical work |
+| Small sub-agent | Claude Haiku | Find-and-report lookups only |
+| Implementation, default lane | Composer via Cursor (standard, not `-fast`) | Mechanical tasks with a decisive check |
+| Implementation, stronger lane | Claude sub-agent in the same worktree: Sonnet, Opus when the plan flags the task as hard | The riskiest task, design judgment, cross-cutting change |
+| Spec reviewer | Gemini (Neon) | High round 1, medium after. Backup: Grok 4.7 |
+| Default code reviewer (non-sensitive) | Gemini (Neon) | High round 1, medium after. Backup at once when its quota is out or its lock is busy: Grok 4.7 |
+| Strong code reviewer, Behaviour tier | Codex Sol | Medium round 1; low for a fix-only round or a change under ~100 lines. Only while Codex weekly use is under 60%; above that, the default reviewer |
+| Strong code reviewer, SENSITIVE | Codex Sol | High round 1, medium for rounds 2+ |
+| Riskiest kinds, round 1 | Codex Astra | **Low** effort. High only for very sensitive and complex work, on the Lead's call |
+| Escalation | Codex Astra low; Fable when Astra can't settle it | One per task |
+| Specialist reviewers | Claude sub-agents (email deliverability, UI/UX, domain expert), non-author model | Alongside the code review, posted on the PR |
 
-- Spec review: another available Grok model, then an available non-author model through a reviewer worker or separate session.
-- Implementation: another suitable Cursor standard model, then a capable implementation worker in the same task worktree. Inspect partial edits before switching.
-- Code review: another available Codex model, then another reviewer distinct from every implementation author.
+Above 80% of Codex weekly use, only SENSITIVE round 1 goes to Codex; at 100%, SENSITIVE goes to Gemini high, then Grok high. A short-window limit on any vendor means wait for the reset, never a fallback.
 
-For an Opus-authored artifact, I select a non-Opus reviewer. If both Opus and another fallback authored it, the reviewer must differ from both. A role name is not an identity; I keep the actual cumulative authors in state and verify which model reviewed the work.
+Why these: Composer and Gemini run on separate allowances from the Codex pool, so routine work doesn't spend the quota the riskiest reviews need. The Astra-low choice comes from a side-by-side test described in review-policy.md. These are account-specific reasons, not claims that a vendor is universally cheapest or best.
+
+## Earlier choices, kept for comparison
+
+Before 2026-12-07: Grok for spec review, Codex for all code review, Composer as the default implementer. Code review moved to a tiered order once many lanes competed for one Codex allowance; spec review moved to Gemini on 2026-12-10 after a trial, keeping Grok as the backup.
+
+## Independence
+
+For an Opus-authored artifact, I select a non-Opus reviewer. If both Opus and another fallback authored it, the reviewer must differ from both. Independence wins over "the best reviewer for this kind of change": an Opus-written concurrency fix that can't go to the strong reviewer goes to the next reviewer in the order. A role name is not an identity; I keep the actual cumulative authors in state and verify which model reviewed the work.
 
 ## My plugins
 
@@ -42,5 +54,7 @@ These cover how the session talks to me. They do not change the delivery procedu
 - **Anything that needs my answer goes in a numbered list.** That includes questions, decisions, and confirmations. Each gets its own item, so I can reply to each one by number. This applies whenever there is more than one, and to anything the run is waiting on.
 - **Anything I must run myself comes as numbered steps.** That means sudo, a login or credential only I hold, or a step in a GUI or account. Each step gives the exact command or action, what I should see when it works, and what to send back if I see something else. I should be able to follow the steps top to bottom without waiting on another reply.
 - **The session runs what it can run itself.** It hands me only the steps that need me.
+- **Don't stop to ask what you can decide.** Pick the recommended option, carry on, and post the decision to my inbox for veto. Wait only for the owner-decides list in [team.md](team.md).
+- **Brief replies.** Status goes on the board; chat replies are short.
 
 For these to take effect, they belong in instructions the interactive session always loads, such as a user-level instruction file. Copying them into `vendors.md` alone is not enough.

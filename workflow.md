@@ -7,6 +7,7 @@ Start with `INTEGRATE.md` to adapt this bundle to an existing repo. Use these fo
 | `bootstrap.md` | Install or update repo guidance first. |
 | `harness.md` | Optional automation for repeated multi-vendor work, when the OS supports it. After bootstrap merges. |
 | `tooling.md` | Audit/propose repo tooling after bootstrap; install only the approved items. Harness optional. |
+| `team.md`, `review-policy.md`, `operations.md` | Optional, when several agent sessions work one project: lanes, review tiers and reviewer order, owner inbox and guards. Install as `docs/ai/team.md`, `docs/ai/review-policy.md`, `docs/ai/operations.md`, or merge into a workspace guide. |
 
 Daily work is defined once in **[`delivery.md`](delivery.md)**; bootstrap copies it to `docs/ai/workflows.md`.
 

@@ -9,8 +9,12 @@ Copy/adapt this profile into the target repo's `docs/ai/vendors.md`. These are e
 | Spec review | Available model distinct from all plan authors | Choose when needed | Unresolved |
 | Implementation | Available model suited to task complexity and budget | Choose when needed | Unresolved |
 | Code review / focused verification | Available model distinct from all implementation authors | Choose when needed | Unresolved |
+| Default code reviewer (multi-agent repos) | Reviewer for non-sensitive code; on its own allowance if possible | Choose when needed | Unresolved |
+| Backup code reviewer | Takes a round at once when the default's quota is out or its lock is busy | Choose when needed | Unresolved |
+| Strong code reviewer | Strongest available reviewer, kept for SENSITIVE and Behaviour rounds; low effort first for the riskiest kinds | Choose when needed | Unresolved |
+| Escalation | One diagnosis or pre-code design review per task | Choose when needed | Unresolved |
 
-The table is not a roster to dispatch for every task. Quick changes normally use only the current assistant. Standard work adds independent review when warranted. Gated work requires independent spec/code review according to the delivery guide. A fresh session on the same model is not model independence.
+The table is not a roster to dispatch for every task. Quick changes normally use only the current assistant. Standard work adds independent review when warranted. Gated work requires independent spec/code review according to the delivery guide. The extra reviewer rows matter only for repos running several agents with [review-policy.md](review-policy.md); a single-session repo can leave them out. A fresh session on the same model is not model independence.
 
 ## Fill in your choices
 
