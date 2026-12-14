@@ -29,7 +29,7 @@ Each lane gets a short brief file (`.ai/brief-<session>.md` in the workspace): g
 1. **One task per lane.** The next task starts only when the previous one reaches its merge ask or is parked on an owner decision, and on the Lead's go.
 2. **Cap active lanes.** Set a number (three is a sound default: two builders plus one UI or docs lane) and change it only on the owner's say, with a date and an end condition. More lanes than the reviewers, CI and the owner's attention can serve produce queues, not throughput.
 3. **Never stall on a question.** Lanes often run unattended. No lane sends a command that would hit a permission prompt. When a decision is needed, pick the recommended option, carry on, and post it to the owner inbox as "Decided X; veto by reopening" (not blocking). Only the *Owner decides* list waits.
-4. **Owner decides** (the list is short on purpose): a residual that leaks data across tenants, weakens auth/2FA or token checks, sends to the wrong recipients or duplicates a send, or loses money; destructive migrations; production changes; anything the Lead is unsure about.
+4. **Owner decides** (the list is short on purpose): a residual that leaks data across tenants, weakens auth/2FA or token checks, sends to the wrong recipients, or loses money; destructive migrations; production changes; anything the Lead is unsure about.
 5. **Queue every issue at once.** A bug, follow-up or review finding filed as an issue goes on some lane's queue the same turn. An issue nobody has queued is a gap; the board should show that count as zero.
 6. **Rules travel by file.** The Lead writes an owner rule into the guide (or memory) and sends one message pointing at it. Nobody re-broadcasts rules in chat, so there is one copy to keep current.
 7. **Handoffs go to the Lead**, as a note in the worktree's `.ai/` (state, next steps, open ids, under about 8 KB). A lane picking up work reads the note, not the old conversation.
@@ -37,7 +37,7 @@ Each lane gets a short brief file (`.ai/brief-<session>.md` in the workspace): g
 9. **Bulletin on every step change** (started, review round, waiting, merge ask, idle) with a one-line status command the board reads. A status line is not an ask.
 10. **Worktrees.** Every builder works in its own worktree off the integration branch. Before removing a worktree, check no live lane's handoff note or board entry names it.
 11. **Single-owner resources.** The main dev ports, local database migrations (one migration author per database; the Lead hands out numbers), shared caches (no flush), and the shared env files each have one owner. Previews and scratch stacks get their own ports, assigned by the Lead, one at a time.
-12. **Retros become fixes.** When something goes wrong twice, the Lead writes the fix into a rule, script or check. Changes to rules, permissions or repo settings go to the owner first as a decision.
+12. **Retros become fixes.** When something goes wrong, the Lead writes the fix into a rule, script or check. Changes to rules, permissions or repo settings go to the owner first as a decision.
 
 ## Spending tokens and limits
 
@@ -45,9 +45,9 @@ Each lane gets a short brief file (`.ai/brief-<session>.md` in the workspace): g
 - **The lane plans, decides and checks; sub-agents do the mechanical work.** Hand each task a cheaper model can do (one task of a reviewed plan, tests, lint fixes, log extraction, searches, docs) to a sub-agent with a tight brief; read the diff and check output before committing. The lane's own context stays small.
 - **Sub-agent briefs say: run checks in the foreground, never wait on your own background shell.** A lane waiting on a sub-agent sets a fallback wake-up (30 minutes is reasonable) and takes the work over if no report arrives. The Lead pings a working lane with no commit or status change for two hours.
 - **Wait, don't poll.** Wait on CI or a review in one background wait. An idle lane stops its own watchers.
-- **Usage limits: wait, don't fall back.** When a vendor's short-window limit is hit, pause only that call, do the other steps or the next queued task, and resume at reset plus a minute. Never hold a review lock while waiting for a limit. Weekly limits move work to the next route in the reviewer order ([review-policy.md](review-policy.md)), never to a weaker check.
+- **Usage limits: wait, don't fall back.** When a vendor's short-window limit is hit, pause only that call, do the other steps or the next queued task, and resume at reset plus a minute. Never hold a review lock while waiting for a limit. Exceptions are written per reviewer in the profile: a reviewer on a personal quota may switch to its backup at once instead of waiting. Weekly limits follow each reviewer's thresholds in the reviewer order ([review-policy.md](review-policy.md)), never a weaker check.
 - **Resume after a limit.** The Lead keeps a limit watcher; when the limit clears it resumes itself and tells every lane that had a task. A lane that hears "limit cleared: resume" picks up from its handoff note without asking.
-- **Fresh starts at task boundaries** when the host supports it: update the handoff note, stop every background shell and server you started, then start clean. Never reset a lane with a review round or merge pending. If nobody can reset sessions (overnight), go straight on and let auto-compaction handle context.
+- **Fresh starts at task boundaries:** update the handoff note, stop every background shell and server you started, then start clean. Never reset a lane with a review round or merge pending. The owner can pause fresh starts (for example when nobody can reset sessions overnight); while paused, lanes still update the note and stop their shells, then go straight on and let auto-compaction handle context, until the owner lifts the pause.
 
 ## Sub-agent tiers
 
@@ -58,7 +58,7 @@ Write the models as roles in `docs/ai/vendors.md`; [model-preferences.md](model-
 | Strong model | Plans, specs, design choices, review-finding decisions, the self-review before a merge ask, anything sensitive, concurrency and ordering bugs | Mechanical edits it could hand off |
 | Mid model | One task of a reviewed plan, mechanical work, UI per the patterns doc, tests, lint, read-only research, docs. Redo on the strong model after two failures, if sensitive, or on a reviewer blocker | Sensitive work, final decisions |
 | Small model | Find-and-report lookups, extracting a failure from a log. Check its result | Code, facts the plan relies on, sensitive work |
-| Escalation | One diagnosis when the same-seam stop fires, a pre-code review of core schemas, permissions, auth or untrusted-input parsers, a race after the strong model failed twice. One per task, on the strongest model at low effort; high effort only for very sensitive and complex work, on the Lead's call | Implementation, routine review, a merge gate |
+| Escalation | One diagnosis when the same-seam stop fires, a pre-code review of core schemas, permissions, auth or untrusted-input parsers, a race or flaky test after the strong model failed twice. One per task (a second needs an owner decision), on the strongest model at low effort; high effort only for very sensitive and complex work, on the Lead's call | Implementation, routine review, a merge gate |
 
 Effort: low for the small model and mechanical mid-model tasks, medium for mid-model implementation, high only for strong-model plans, review decisions and sensitive work. Every report names each sub-agent's model.
 
@@ -73,6 +73,6 @@ Checks: <exact commands>, run in the foreground
 Report: diff summary, what you verified and how, what you did NOT verify
 ```
 
-## Mockups and plans for the owner
+## Mockups for the owner
 
-Mockups and plan documents for the owner go out as shareable pages (whatever document host the team uses), linked from the inbox item. A wall of text in chat is not a review request.
+Mockups for the owner go out as shareable pages (whatever document host the team uses), linked from the inbox item. A wall of text in chat is not a review request.

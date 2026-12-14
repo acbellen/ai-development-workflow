@@ -16,14 +16,14 @@ New files: [team.md](team.md) (roles, lanes, lane rules, token and limit handlin
 | Handoff notes to the Lead | Adds | A lane resumes from an 8 KB note instead of a long conversation |
 | Review tiers SENSITIVE / Behaviour / Skip | Adds, alongside quick/standard/gated | Delivery depth and reviewer choice are different questions; tiers spend the strong reviewer only where it matters |
 | Cost-aware reviewer order with backups, one reviewer per round | Replaces a single code-review route | One allowance couldn't serve every lane. Shadow reviews were used for a short trial of a new reviewer and ended once it was adopted |
-| Strongest model at low effort for round 1 of the riskiest changes | Adds | Side-by-side test: same blockers as high effort at roughly 40% of the cost; a cheaper model at high effort under-rated one |
+| Strongest model at low effort for round 1 of the riskiest changes | Adds | Side-by-side test: same blockers as high effort, using much less of the allowance; a cheaper model at high effort under-rated one |
 | Per-vendor review locks; logged reviews | Adds | Locks keep one review per vendor at a time, so lanes don't compete for one vendor's limits. A marker posted for a review that never read the head was caught only because the merge guard checks the log |
 | Head-sha markers; merge pinned to the reviewed head with green CI | Adds | Moving a branch while a reviewer was reading it invalidated the review; a push after review must not merge unreviewed |
 | Strict-blocker definition; rare cases become follow-ups | Replaces open-ended "blocking" | Long runs of review rounds and follow-up issues took a lane's time away from the main work; the list ties blocking to real harm in normal flows |
-| Round caps and the same-seam stop | Tightens delivery's bounded review | A third finding on the same spot means the design or scope is wrong, not that another round will fix it |
+| Round caps and the same-seam stop | Works inside delivery's bounded review (a round 3 is its authorized extra verification) | A third finding on the same spot means the design or scope is wrong, not that another round will fix it |
 | Query-timing evidence on big tables | Adds | A correct, indexed query passed review but took minutes on real data and stalled a sync; reviews checked correctness, never size |
 | Owner inbox with paste-ready human steps | Replaces asks in chat | Asks got lost in chat scrollback; paste blocks with a success line and undo let the owner act from a phone |
-| Production guard hook | Adds | Agents must not merge, push to protected branches, deploy or edit their own settings, whatever a prompt says |
+| Production guard hook | Adds | Agents must not push to protected branches, deploy, edit their own settings or merge outside the one pinned merge the guard allows the Lead, whatever a prompt says |
 | Prompt-free command forms | Adds | A permission prompt in an unattended lane stops it, unseen, until the owner looks |
 | Message the Lead only for merge, decision, blocker, handoff; sub-agents for mechanical work | Adds | Over five days, most of the Lead's token use went on relaying progress messages |
 | Limits: wait for the reset, don't fall back; resume lanes after | Adds | A short-window limit clears within hours; falling back would trade that wait for a different, often weaker, reviewer |
