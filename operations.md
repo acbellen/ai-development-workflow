@@ -21,7 +21,7 @@ Do everything you can first. Then hand over a fenced block the owner can paste i
 
 - full absolute paths, nothing to fill in;
 - a backup first when changing a file;
-- no comments or backticks inside the block (they break some pastes);
+- no comments or backticks inside the block;
 - one line on what success looks like, and the undo command.
 
 Verify the result yourself afterwards and record the item in the inbox with its command file. Interactive steps (a TUI menu, a login) give the exact keys and the expected screen.

@@ -31,7 +31,7 @@ Write the order as roles; the concrete models live in `vendors.md` with a date (
 ## Effort
 
 - SENSITIVE round 1: high. Rounds 2+: medium, on the fix commits only.
-- **The riskiest kinds** (tenant isolation, auth/2FA/tokens, who gets sent to, money, destructive migrations): round 1 on the *strongest* reviewer model at *low* effort. In a side-by-side test on one such change (2026-12-14), the strongest model at low effort found every blocker that the same model at high effort found, at roughly 40% of the cost; a cheaper model at high effort also found them but rated one blocker as a should-fix. Model strength mattered more than effort for severity judgment.
+- **The riskiest kinds** (tenant isolation, auth/2FA/tokens, who gets sent to, money, destructive migrations): round 1 on the *strongest* reviewer model at *low* effort. In a side-by-side test on one such change (2026-12-14), the strongest model at low effort found every blocker that the same model at high effort found, at roughly 40% of the cost; a cheaper model at high effort also found them but rated one blocker as a should-fix. In that test, model strength mattered more than effort for judging severity.
 - **High effort on the strongest model** only for very sensitive and complex work (a new auth or token scheme, the tenant-isolation core, money movement), on the Lead's call per task, with the reason written in the review comment.
 - Behaviour: medium round 1; low for a fix-only round 2 or a change under about 100 lines.
 - Spec reviews: high for SENSITIVE or design-heavy specs, medium otherwise.
