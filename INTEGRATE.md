@@ -12,7 +12,7 @@ An integration request authorizes adapting repo guidance and copying the checker
 
 ## 2. Choose preferences
 
-Use `model-preferences.md` by default. Use `model-preferences.abi.md` only when the user selects Abi's example. Existing explicit user preferences win over both. Keep the generic profile's common identity/fallback rules and merge in the selected role choices. Write the effective roles and resolved routes into the target's `docs/ai/vendors.md`; keep model choices out of the common delivery procedure. Rewrite source-only relative profile links to the pinned source URL, or omit them from the installed copy so they do not become broken links.
+Use `model-preferences.md` by default; its routes are the reference project's, as roles. Use `model-preferences.abi.md` only when the user selects Abi's account settings. Existing explicit user preferences win over both. Keep the default profile's identity/fallback rules and merge in any account settings selected. Write the effective roles and resolved routes into the target's `docs/ai/vendors.md`; keep model choices out of the common delivery procedure. Rewrite source-only relative profile links to the pinned source URL, or omit them from the installed copy so they do not become broken links.
 
 Use already available tools/accounts. Leave unknown model ids or availability clearly unresolved until needed; do not fabricate verification. Before dispatch, resolve the actual author/reviewer identities and preserve independent review. If a required independent model is unavailable, prepare the work and report the pending review honestly.
 
@@ -28,7 +28,7 @@ Default installation:
 - Keep `.ai/` ignored. A durable in-repo copy of reports is ignored while a run is open and committed after `pr` (see the delivery guide). Create lessons/landmines only for useful observed knowledge.
 - Install the optional agent briefs only for roles that will actually be used. On Claude they live in `.claude/agents/`; other hosts use their native mechanism.
 
-Use `harness.md` only when repeated external dispatches justify automation and the platform supports it. Use `tooling.md` only for an actual tooling audit/install request. Neither is a prerequisite for ordinary daily use. Existing instructions and risk routing govern subsequent work.
+Install `team.md`, `review-policy.md` and `operations.md` only when the user runs, or asks to run, several agent sessions on the project; adapt their lane table and owner-decides list to the project instead of copying the examples. In the installed copies, point links to `delivery.md` at `workflows.md` and links to the model-preferences profiles at `vendors.md`. Use `harness.md` only when repeated external dispatches justify automation and the platform supports it. Use `tooling.md` only for an actual tooling audit/install request. Neither is a prerequisite for ordinary daily use. Existing instructions and risk routing govern subsequent work.
 
 ## 4. Validate and hand off
 

@@ -11,7 +11,7 @@ Target project: <local repository path>
 
 Read INTEGRATE.md in the workflow source first. Preserve my project's existing
 conventions and choose the smallest useful integration. Use the generic model
-preferences unless I select Abi's example. Do not install optional vendor
+preferences unless I select Abi's account settings. Do not install optional vendor
 harnesses, plugins, or tooling unless they are needed and within my request.
 Make the changes, run the applicable checks, and report what was integrated
 and anything that remains unverified.
@@ -33,10 +33,20 @@ For substantial work, the workflow records which revision was tested and reviewe
 
 The full procedure is in [delivery.md](delivery.md). [workflow.md](workflow.md) maps the setup prompts and installed files.
 
+## Running several agents at once
+
+If you run a lead session plus several long-lived agent sessions on one project, add the optional companions:
+
+- [team.md](team.md): a Lead plus lanes with owned areas, one task per lane, a lane cap, decide-then-veto instead of stalling on questions, handoff notes, dated claims, and how to spend tokens and survive usage limits.
+- [review-policy.md](review-policy.md): SENSITIVE / Behaviour / Skip review tiers, a cost-aware reviewer order, per-vendor review locks, logged reviews, head-sha merge markers, round caps, the same-seam stop, strict blockers, query-timing evidence, and CI hygiene.
+- [operations.md](operations.md): one owner inbox, paste-ready human-only steps, a production guard hook, prompt-free command forms, and the small reference tools behind them.
+
+[CHANGES.md](CHANGES.md) lists each practice, what it replaced and why. A single-session project needs none of them.
+
 ## Choose your models and plugins
 
-- [model-preferences.md](model-preferences.md): editable generic starting point. Choose models you have access to and can verify.
-- [model-preferences.abi.md](model-preferences.abi.md): my example, including Grok for spec review, Composer as the default implementation lane with a stronger lane the plan can choose per task, and Codex for code review, with the reasons and fallback rules. It also says how I want questions and hand-off steps written to me.
+- [model-preferences.md](model-preferences.md): the default profile, the routes the reference project uses (dated), written as roles so you can swap vendors you don't have.
+- [model-preferences.abi.md](model-preferences.abi.md): my account-specific quota thresholds, how the routes got here, my plugins, and how I want to be asked and handed off to. It also says how I want questions and hand-off steps written to me.
 
 I also want to be open about the plugins in my own setup: superpowers, context7, and ponytail, all for Claude Code. My profile lists what each contributes. The implementer brief preloads two superpowers skills when that plugin is present and works unchanged without it. None of the three is required by the workflow.
 
@@ -50,6 +60,7 @@ My choices are preferences, not benchmark rankings or requirements. Model ids, a
 | [bootstrap.md](bootstrap.md) | Small repo guide set and evidence checker |
 | [delivery.md](delivery.md) | Daily routing, substantial work, and improvement loop |
 | [harness.md](harness.md) | Optional automation for repeated external reviews |
+| [team.md](team.md), [review-policy.md](review-policy.md), [operations.md](operations.md) | Optional: several agents on one project |
 | [tooling.md](tooling.md) | Optional audit of existing checks and justified tooling gaps |
 | [agents/](agents/) | Optional planner, implementation worker, and independent reviewer briefs |
 | [ai-state-check.py](ai-state-check.py) | Local state and revision-bound evidence checks |

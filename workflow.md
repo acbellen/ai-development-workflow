@@ -7,6 +7,7 @@ Start with `INTEGRATE.md` to adapt this bundle to an existing repo. Use these fo
 | `bootstrap.md` | Install or update repo guidance first. |
 | `harness.md` | Optional automation for repeated multi-vendor work, when the OS supports it. After bootstrap merges. |
 | `tooling.md` | Audit/propose repo tooling after bootstrap; install only the approved items. Harness optional. |
+| `team.md`, `review-policy.md`, `operations.md` | Optional, when several agent sessions work one project: lanes, review tiers and reviewer order, owner inbox and guards. Install as `docs/ai/team.md`, `docs/ai/review-policy.md`, `docs/ai/operations.md`, or merge into a workspace guide. |
 
 Daily work is defined once in **[`delivery.md`](delivery.md)**; bootstrap copies it to `docs/ai/workflows.md`.
 
@@ -14,7 +15,7 @@ Daily work is defined once in **[`delivery.md`](delivery.md)**; bootstrap copies
 - **Standard:** brief plan → implement/check → independent code review when warranted → PR.
 - **Gated:** substantial features, architecture, or consequential risk → spec/plan → spec review → implementation → tests → code review → verification when needed → PR.
 
-Risk determines depth, not line count or contributor count. A harmless toggle is quick; disabling a security control is gated. Choose model routes through `model-preferences.md`; Abi's optional example is alongside in `model-preferences.abi.md`. Preserve independent-model review for gated work.
+Risk determines depth, not line count or contributor count. A harmless toggle is quick; disabling a security control is gated. Choose model routes through `model-preferences.md`; Abi's optional account settings are alongside in `model-preferences.abi.md`. Preserve independent-model review for gated work.
 
 After substantial features, use the delivery guide's improvement loop: short retrospective → repo lessons/landmines and a compact run row → periodic workflow maintenance → reuse in the next plan. Your private copy of `templates/workflow-improvements.md` retains shared decisions; this adds no checker step or recurring agent dispatch.
 
