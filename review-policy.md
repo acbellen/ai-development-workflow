@@ -46,6 +46,7 @@ Write the order as roles; the concrete models live in `vendors.md` with a date (
 - **Brief, not docs.** Every review prompt uses one brief file: goal, files, diff, the rules that apply, accepted residuals, checks run, and the shared components the changed files use (reviewers miss issues in files they are not shown). Never point a reviewer at process docs.
 - **Round 2+** reviews only `<last reviewed sha>..HEAD` against the prior findings.
 - **Batch:** checks green and all fixes committed before a round.
+- **Every review posted on a PR is ready for an agent to act on.** Up top: reviewer, model, effort, round and the reviewed sha. Each finding has an id (B1 for blocking, S1 for should-fix), `file:line`, what is wrong, a concrete failure scenario, whether it happens in a normal flow, the expected fix and how to check it (a test or command). It ends with what the author does next (which ids to fix, which can wait as follow-ups, what the next round covers) and the verdict or marker line. No vague findings, and no local machine paths.
 
 ## What blocks
 
