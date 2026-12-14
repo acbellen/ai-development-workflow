@@ -15,7 +15,7 @@ New files: [team.md](team.md) (roles, lanes, lane rules, token and limit handlin
 | Rules travel by file; dated claims | Adds | Chat copies of rules drifted; undated holds kept blocking work after they lapsed |
 | Handoff notes to the Lead | Adds | A lane resumes from an 8 KB note instead of a long conversation |
 | Review tiers SENSITIVE / Behaviour / Skip | Adds, alongside quick/standard/gated | Delivery depth and reviewer choice are different questions; tiers spend the strong reviewer only where it matters |
-| Cost-aware reviewer order with backups, one reviewer per round | Replaces a single code-review route | One allowance couldn't serve every lane; shadow second reviews doubled cost and mostly agreed |
+| Cost-aware reviewer order with backups, one reviewer per round | Replaces a single code-review route | One allowance couldn't serve every lane. Shadow reviews were a trial device for adopting a new reviewer and ended once it was adopted |
 | Strongest model at low effort for round 1 of the riskiest changes | Adds | Side-by-side test: same blockers as high effort at roughly 40% of the cost; a cheaper model at high effort under-rated one |
 | Per-vendor review locks; logged reviews | Adds | Parallel calls to one vendor hit limits and hung; the log lets a guard check that a marker has a real review behind it |
 | Head-sha markers; merge pinned to the reviewed head with green CI | Adds | A push after review must not merge unreviewed |
@@ -28,6 +28,6 @@ New files: [team.md](team.md) (roles, lanes, lane rules, token and limit handlin
 | Message the Lead only for merge, decision, blocker, handoff; sub-agents for mechanical work | Adds | Relayed progress messages were most of the Lead's token use |
 | Limits: wait for the reset, don't fall back; resume lanes after | Adds | Falling back on a short-window limit traded a short wait for a weaker review |
 | Fewer CI runs; CI queue gate; reruns only for outside causes | Adds | Self-hosted runners overloaded; refresh merges and late fixes tripled runs per PR |
-| Roles instead of model names, with a dated example table | Updates `model-preferences*.md` | Vendors and allowances change monthly; the order of roles is what carries over |
+| Default profile = the reference project's routes, written as roles with dated ids; account thresholds split out | Replaces the unresolved generic table and the old personal example | A new project starts from routes that have been used for weeks; vendors change, so the roles and their order are what carries over |
 
 Kept as they were: quick/standard/gated routing, the evidence gate and its artifact contract, author/reviewer independence, the improvement loop, and the optional harness.

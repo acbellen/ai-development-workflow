@@ -41,7 +41,7 @@ Each lane gets a short brief file (`.ai/brief-<session>.md` in the workspace): g
 
 ## Spending tokens and limits
 
-- **Message the Lead only for a merge ask, a decision, a blocker or a handoff.** Progress ("CI running", "round 2 started") goes on the status line. In one measured week, relaying progress messages was most of the Lead's token use, because every turn re-reads a long context.
+- **Message the Lead only for a merge ask, a decision, a blocker or a handoff.** Progress ("CI running", "round 2 started") goes on the status line. Over one measured five-day stretch, the Lead's token use was mostly spent relaying progress messages, because every turn re-reads a long context.
 - **The lane plans, decides and checks; sub-agents do the mechanical work.** Hand each task a cheaper model can do (one task of a reviewed plan, tests, lint fixes, log extraction, searches, docs) to a sub-agent with a tight brief; read the diff and check output before committing. The lane's own context stays small.
 - **Sub-agent briefs say: run checks in the foreground, never wait on your own background shell.** A lane waiting on a sub-agent sets a fallback wake-up (30 minutes is reasonable) and takes the work over if no report arrives. The Lead pings a working lane with no commit or status change for two hours.
 - **Wait, don't poll.** Wait on CI or a review in one background wait. An idle lane stops its own watchers.
@@ -51,7 +51,7 @@ Each lane gets a short brief file (`.ai/brief-<session>.md` in the workspace): g
 
 ## Sub-agent tiers
 
-Write the models as roles in `docs/ai/vendors.md`; the example profile names one set of choices.
+Write the models as roles in `docs/ai/vendors.md`; [model-preferences.md](model-preferences.md) has the reference project's choices.
 
 | Role | Use for | Not for |
 | ---- | ------- | ------- |

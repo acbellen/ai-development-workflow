@@ -11,7 +11,7 @@ Target project: <local repository path>
 
 Read INTEGRATE.md in the workflow source first. Preserve my project's existing
 conventions and choose the smallest useful integration. Use the generic model
-preferences unless I select Abi's example. Do not install optional vendor
+preferences unless I select Abi's account settings. Do not install optional vendor
 harnesses, plugins, or tooling unless they are needed and within my request.
 Make the changes, run the applicable checks, and report what was integrated
 and anything that remains unverified.
@@ -45,8 +45,8 @@ If you run a lead session plus several long-lived agent sessions on one project,
 
 ## Choose your models and plugins
 
-- [model-preferences.md](model-preferences.md): editable generic starting point. Choose models you have access to and can verify.
-- [model-preferences.abi.md](model-preferences.abi.md): my example, dated, written as roles: a spec reviewer, a default and a backup code reviewer, a strong reviewer kept for sensitive work, Composer as the default implementation lane with a stronger lane the plan can choose per task, with the reasons and fallback rules. It also says how I want questions and hand-off steps written to me.
+- [model-preferences.md](model-preferences.md): the default profile, the routes the reference project uses (dated), written as roles so you can swap vendors you don't have.
+- [model-preferences.abi.md](model-preferences.abi.md): my account-specific quota thresholds, how the routes got here, my plugins, and how I want to be asked and handed off to. It also says how I want questions and hand-off steps written to me.
 
 I also want to be open about the plugins in my own setup: superpowers, context7, and ponytail, all for Claude Code. My profile lists what each contributes. The implementer brief preloads two superpowers skills when that plugin is present and works unchanged without it. None of the three is required by the workflow.
 

@@ -50,7 +50,7 @@ Regenerate derived guide pointers as needed. `--advance scripts --set scripts_wr
 
 ## vendors
 
-Seed `docs/ai/vendors.md` from the selected profile: generic `model-preferences.md` by default, or `model-preferences.abi.md` when explicitly requested. Keep operator preferences, verified ids/dates, command recipes, and a short fallback chain in this single document. Resolve full model listings without inferring absence from truncated output; verify alternate ids only when needed.
+Seed `docs/ai/vendors.md` from the selected profile: the default `model-preferences.md`, plus `model-preferences.abi.md` when explicitly requested. Keep operator preferences, verified ids/dates, command recipes, and a short fallback chain in this single document. Resolve full model listings without inferring absence from truncated output; verify alternate ids only when needed.
 
 Reserve a reviewer distinct from all actual authors. Use the selection rules in `docs/ai/vendors.md`. If independence/availability cannot be established, leave review pending or draft. Record all authors when switching implementers.
 

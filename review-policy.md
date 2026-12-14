@@ -8,7 +8,7 @@ Every PR body states `Review tier: <tier> — <one-line reason>`. The Lead check
 
 | Tier | Covers | Reviewer | Rounds |
 | ---- | ------ | -------- | ------ |
-| **SENSITIVE** | Auth/2FA, permissions and tenant access, sanitising or untrusted input, money, personal data or SQL built from user criteria, migrations, public/unauthenticated endpoints, IAM/infra/deploy, the guard rules themselves | Strong code reviewer, high effort round 1 (see *Effort* for the riskiest kinds) | Max 3, then the same-seam stop |
+| **SENSITIVE** | Auth/2FA, permissions and tenant access, sanitising or untrusted input, money, personal data or SQL built from user criteria, migrations, public/unauthenticated endpoints, IAM/infra/deploy, the guard rules themselves | Strong code reviewer, high effort round 1 (see *Effort* for the riskiest kinds) | Max 3, then the same-seam stop. Delivery's gate allows one discovery and one verification automatically; round 3 is the "explicitly authorized additional focused verification", authorized by the Lead |
 | **Behaviour** | Other backend behaviour: endpoints, queries, jobs, schedules, realtime, concurrency, caching, email rendering; frontend stores and services that change API calls or data flow | Strong code reviewer at medium, or the default reviewer when quota is short | Max 2 |
 | **Skip** | Docs, plans, copy, CSS/layout and UI-only work with no store/API change, tests-only, mechanical changes, dependency bumps with green CI, local scripts not touching guards, hooks or secrets | No model review. Gate: fresh green CI at the head plus changed-area checks (and the UI lane's visual check for UI) | — |
 
@@ -18,11 +18,11 @@ Tiers map onto delivery paths: Skip is usually *quick*, Behaviour *standard*, SE
 
 ## Reviewer order
 
-Write the order as roles; the concrete models live in `vendors.md` with a date (see the example profile). One reviewer per code round: no second opinions, no shadow reviews running alongside. Shadows were tried and dropped; they doubled cost and mostly agreed.
+Write the order as roles; the concrete models live in `vendors.md` with a date (see [model-preferences.md](model-preferences.md)). One reviewer per code round: no second opinions, no shadow reviews running alongside. A shadow reviewer is useful for a short trial of a new reviewer; once the trial decides, end it.
 
-- **Non-sensitive code:** the default code reviewer (high effort round 1, medium after). Its quota out, or its lock busy: the backup reviewer at once, same brief; note the switch in the review comment. Never wait for the default's reset.
-- **Behaviour code:** the strong reviewer while its weekly use is under a set threshold (for example 60%); above it, back to the default reviewer, then the backup.
+- **Behaviour code:** the strong reviewer while its weekly use is under a set threshold (for example 60%). Above it: the default reviewer (high round 1, medium after), then the backup.
 - **SENSITIVE code:** the strong reviewer. Its weekly limit reached, or the change can't go to it (independence): the default reviewer at high, then the backup at high. Its short-window limit means *wait*, not fall back.
+- **Default reviewer unavailable:** its quota out means the backup at once, same brief; note the switch in the review comment. Never wait for the default's reset. For non-sensitive rounds only, a busy default-reviewer lock may also go to the backup.
 - **Spec reviews:** the spec reviewer, backup only when its quota is out.
 - **Specialist reviews** (email deliverability, UI/UX, domain experts) run alongside the code review, never instead of it, and their reports go on the PR as comments.
 
@@ -34,7 +34,8 @@ Write the order as roles; the concrete models live in `vendors.md` with a date (
 - **The riskiest kinds** (tenant isolation, auth/2FA/tokens, who gets sent to, money, destructive migrations): round 1 on the *strongest* reviewer model at *low* effort. In a side-by-side test on one such change (2026-12-14), the strongest model at low effort found every blocker that the same model at high effort found, at roughly 40% of the cost; a cheaper model at high effort also found them but rated one blocker as a should-fix. Model strength mattered more than effort for severity judgment.
 - **High effort on the strongest model** only for very sensitive and complex work (a new auth or token scheme, the tenant-isolation core, money movement), on the Lead's call per task, with the reason written in the review comment.
 - Behaviour: medium round 1; low for a fix-only round 2 or a change under about 100 lines.
-- Never the vendor's top effort settings without the Lead.
+- Spec reviews: high for SENSITIVE or design-heavy specs, medium otherwise.
+- Never the vendor's top effort settings, or fast variants, without the Lead.
 
 ## Running reviews
 

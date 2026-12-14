@@ -1,39 +1,25 @@
-# Abi's model preferences — optional example
+# Abi's account settings and preferences — optional
 
-This is my personal starting point, separate from the workflow's general rules. Select it explicitly or edit [model-preferences.md](model-preferences.md) for your own setup. The generic profile's identity, fallback, and measurement rules apply here too.
+The routes themselves are in [model-preferences.md](model-preferences.md); they are the ones my project uses. This file adds what is specific to my accounts and to how I want sessions to work with me. Select it explicitly; the default profile's identity, fallback, and measurement rules apply here too.
 
-These names describe preferences carried over from my working setup, not verified current availability, exact invocation ids, pricing, or benchmark rankings. Resolve actual models and account access when used, and record them in the target repo's `docs/ai/vendors.md`.
+## Quota thresholds (as of 2026-12-14)
 
-## Roles (as of 2026-12-14)
+These tie the default routes to my allowances. Set your own from your plans.
 
-Swap any vendor for your own; the roles and the order are the part worth keeping. Review tiers and the reviewer order are defined in [review-policy.md](review-policy.md).
+- **Codex weekly use under 60%:** Behaviour and SENSITIVE code reviews and escalations go to Codex, as in the default table.
+- **60% or more:** Behaviour goes back to Gemini, then Grok 4.7; escalations go to Fable.
+- **Past 80%:** only SENSITIVE round 1 goes to Codex; its later rounds go to Gemini.
+- **100%:** SENSITIVE goes to Gemini high, then Grok 4.7 high. There is no reset credit to buy.
+- **Gemini** runs on a personal account with a 5-hour and a weekly limit, so I never use its top effort. When either limit is out, that round goes to Grok 4.7 at once. Agents never sign in to an account themselves; switching accounts is my call.
+- **Claude 5-hour window:** pace lanes so it reaches its limit close to the reset; if it runs out well before, drop back to fewer lanes.
 
-| Role | My route | Effort / when |
-| ---- | -------- | ------------- |
-| Orchestration, planning, lane sessions | Claude Opus | All lanes stay on the strong model; they hand mechanical work to sub-agents |
-| Mid sub-agent | Claude Sonnet | One task of a reviewed plan, tests, docs, research; medium effort for implementation, low for mechanical work |
-| Small sub-agent | Claude Haiku | Find-and-report lookups only |
-| Implementation, default lane | Composer via Cursor (standard, not `-fast`) | Mechanical tasks with a decisive check |
-| Implementation, stronger lane | Claude sub-agent in the same worktree: Sonnet, Opus when the plan flags the task as hard | The riskiest task, design judgment, cross-cutting change |
-| Spec reviewer | Gemini (Neon) | High round 1, medium after. Backup: Grok 4.7 |
-| Default code reviewer (non-sensitive) | Gemini (Neon) | High round 1, medium after. Backup at once when its quota is out or its lock is busy: Grok 4.7 |
-| Strong code reviewer, Behaviour tier | Codex Sol | Medium round 1; low for a fix-only round or a change under ~100 lines. Only while Codex weekly use is under 60%; above that, the default reviewer |
-| Strong code reviewer, SENSITIVE | Codex Sol | High round 1, medium for rounds 2+ |
-| Riskiest kinds, round 1 | Codex Astra | **Low** effort. High only for very sensitive and complex work, on the Lead's call |
-| Escalation | Codex Astra low; Fable when Astra can't settle it | One per task |
-| Specialist reviewers | Claude sub-agents (email deliverability, UI/UX, domain expert), non-author model | Alongside the code review, posted on the PR |
+## How the routes got here
 
-Above 80% of Codex weekly use, only SENSITIVE round 1 goes to Codex; at 100%, SENSITIVE goes to Gemini high, then Grok high. A short-window limit on any vendor means wait for the reset, never a fallback.
-
-Why these: Composer and Gemini run on separate allowances from the Codex pool, so routine work doesn't spend the quota the riskiest reviews need. The Astra-low choice comes from a side-by-side test described in review-policy.md. These are account-specific reasons, not claims that a vendor is universally cheapest or best.
-
-## Earlier choices, kept for comparison
-
-Before 2026-12-07: Grok for spec review, Codex for all code review, Composer as the default implementer. Code review moved to a tiered order once many lanes competed for one Codex allowance; spec review moved to Gemini on 2026-12-10 after a trial, keeping Grok as the backup.
-
-## Independence
-
-For an Opus-authored artifact, I select a non-Opus reviewer. If both Opus and another fallback authored it, the reviewer must differ from both. Independence wins over "the best reviewer for this kind of change": an Opus-written concurrency fix that can't go to the strong reviewer goes to the next reviewer in the order. A role name is not an identity; I keep the actual cumulative authors in state and verify which model reviewed the work.
+- **As of 2026-12-07:** Grok for spec review, Codex for all code review, Composer as the default implementer.
+- **2026-12-09:** a single shared review lock became one lock per vendor. Code review became a tiered order with one reviewer per round: Gemini for non-sensitive code, Codex for SENSITIVE. Gemini also ran as a shadow reviewer for a short trial, from that evening on spec rounds only.
+- **2026-12-10:** after the trial I made Gemini the spec reviewer, with Grok as the backup, and ended shadow reviews.
+- **2026-12-11:** Behaviour-tier code moved to Codex Sol while Codex had weekly headroom and Gemini's quota was out. The escalation route moved from Fable to Codex Astra.
+- **2026-12-14:** round 1 of the riskiest kinds moved to Astra at low effort, after a side-by-side test (see [review-policy.md](review-policy.md)). Astra at high effort is kept for very sensitive and complex work, on the Lead's call.
 
 ## My plugins
 
@@ -44,8 +30,6 @@ The workflow requires no plugin, and the shared procedure never depends on one. 
 | superpowers | Claude Code | Process skills. Quick and standard work skips its interviews, design pauses, and blanket TDD, as the delivery guide states. Gated planning may use its planning skills inside the plan step. The implementer brief preloads `systematic-debugging` and `verification-before-completion`; without the plugin those entries are skipped and the brief's own rules apply. When I triage spec or code findings, I apply `receiving-code-review`: verify each finding against the code before acting, and decline with reasoning when it is wrong. |
 | context7 | Claude Code, Codex, Cursor | Current library documentation on demand, so plans and implementation check real API behavior rather than training memory. |
 | ponytail | Claude Code and Codex through hooks; Cursor through rules | A minimal-solution stance: reuse before writing, standard library before a dependency, the smallest correct change. It shapes what gets built, not the delivery procedure. |
-
-Quick edits do not dispatch this roster. The plan assigns a lane per task, so the stronger lane is chosen up front where it reduces repair cycles rather than after a failed round. I compare total cost and human effort per accepted change rather than assuming the lowest-cost implementation call wins. These choices are meant to be revisited, not treated as universal rules.
 
 ## How I want to be asked and handed off to
 
