@@ -20,7 +20,7 @@ Model names are the ids in the reference project's routes on that date, not a pr
 | Escalation | Codex (`gpt-6.2-astra`) | **Low**, one per task (a second needs an owner decision); high only for very sensitive and complex work, on the Lead's call, reason named in the report | Claude Fable (`claude-fable-5-2`) when Astra can't settle it or Codex weekly use is 60%+ |
 | Specialist review (email, UI/UX, domain) | Claude sub-agent | Per the specialist's own brief; a different model from the artifact's author | — |
 
-Skip-tier PRs get no model review. The tiers, the "riskiest kinds" list, and the effort reasoning are in [review-policy.md](review-policy.md). Short-window (5-hour) limits on Claude, Codex or Cursor mean wait for the reset; Gemini's quota out means switch to the fallback at once. Never Grok `-fast` or Gemini `xhigh`; Codex `xhigh`, `max` or `ultra` only on the Lead's call.
+Skip-tier PRs get no model review, unless delivery routes the change to its gated path. The tiers, the "riskiest kinds" list, and the effort reasoning are in [review-policy.md](review-policy.md). Short-window (5-hour) limits on Claude, Codex or Cursor mean wait for the reset; Gemini's quota out means switch to the fallback at once. Never Grok `-fast` or Gemini `xhigh`; Codex `xhigh`, `max` or `ultra` only on the Lead's call.
 
 Why this shape: the strong reviewer's allowance is the scarcest, so routine and mechanical work runs on separate pools (Composer, Gemini, Claude sub-agents) and the strong reviewer is spent on Behaviour and SENSITIVE rounds. The riskiest round 1 runs on the strongest model at low effort because, in a side-by-side test, model strength mattered more than effort.
 

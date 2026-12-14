@@ -33,10 +33,10 @@ Write the order as roles; the concrete models live in `vendors.md` with a date (
 ## Effort
 
 - SENSITIVE round 1: high. Rounds 2+: medium, on the fix commits only.
-- **The riskiest kinds** (tenant isolation, auth/2FA/tokens, who gets sent to, money, destructive migrations): round 1 on the *strongest* reviewer model at *low* effort. In a side-by-side test on one such change (2026-12-14), the strongest model at low effort found every blocker that the same model at high effort found, using much less of the allowance; a cheaper model at high effort also found them but rated one blocker as a should-fix. In that test, model strength mattered more than effort for judging severity.
+- **The riskiest kinds** (tenant isolation, auth/2FA/tokens, who gets sent to, money, destructive migrations): round 1 on the *strongest* reviewer model at *low* effort, while that vendor's weekly use is under the threshold the profile sets (otherwise as SENSITIVE). In a side-by-side test on one such change (2026-12-14), the strongest model at low effort found every blocker that the same model at high effort found, using much less of the allowance; a cheaper model at high effort also found them but rated one blocker as a should-fix. In that test, model strength mattered more than effort for judging severity.
 - **High effort on the strongest model** only for very sensitive and complex work (a new auth or token scheme, the tenant-isolation core, money movement), on the Lead's call per task, with the reason written in the review comment.
 - Behaviour on the strong reviewer: medium round 1; low for a fix-only round 2 or a change under about 100 lines. Fallback reviewers keep their own effort (high round 1, medium after).
-- Never fast variants, and never the top effort on a reviewer that runs on a personal quota. The strong reviewer's top effort settings only on the Lead's call.
+- Never fast variants. Top effort settings only where the profile allows them for that vendor, and then only on the Lead's call.
 
 ## Running reviews
 
@@ -53,7 +53,7 @@ Write the order as roles; the concrete models live in `vendors.md` with a date (
 
 **Realistic goals.** Each plan states its goal, done-when and the normal flows in a few lines; very rare cases go to a *Later* list or a follow-up issue unless they hit the blocker list.
 
-**Same seam twice: cut scope.** When round 2 finds another case on the same spot, don't run round 3. The lane sends the options to the Lead, who accepts the residual with a follow-up issue, locks the edge case out (both are delivery's scope decision), or runs one more focused round under delivery's rules for an authorized extra verification (a further finding on the same seam then needs the scope cut, not another round), then logs "Lead decided X; veto by reopening" in the owner inbox. Residuals on the *Owner decides* list ([team.md](team.md)) go to the owner instead.
+**Same seam twice: cut scope.** When round 2 finds another case on the same spot, don't run round 3. The same stop applies when each round finds a rarer compound failure of the same guarantee (the fault model is missing or too wide). The lane sends the options to the Lead, who accepts the residual with a follow-up issue or locks the edge case out (scope decisions; a residual that accepts material risk is the owner's decision, not the Lead's), or runs one more focused round under delivery's rules for an authorized extra verification (a further finding on the same seam then needs the scope cut, not another round), then logs "Lead decided X; veto by reopening" in the owner inbox. Residuals on the *Owner decides* list ([team.md](team.md)) go to the owner instead.
 
 **Query timing.** A PR that adds or changes a query or index on the big tables puts `EXPLAIN (ANALYZE, BUFFERS)` (or the engine's equivalent) and the timing on staging-sized data in the PR body before round 1: a seeded throwaway database at staging row counts, or a read-only plan the owner runs from a paste-ready command. Work that runs per sync, inside a lock or in a request has a stated time budget, and the PR shows it holds. Missing timing blocks the merge. Reviewers reading SQL can't see row counts.
 

@@ -26,7 +26,7 @@ New files: [team.md](team.md) (roles, lanes, lane rules, token and limit handlin
 | Production guard hook | Adds | Agents must not push to protected branches, deploy, edit their own settings or merge outside the one pinned merge the guard allows the Lead, whatever a prompt says |
 | Prompt-free command forms | Adds | A permission prompt in an unattended lane stops it, unseen, until the owner looks |
 | Message the Lead only for merge, decision, blocker, handoff; sub-agents for mechanical work | Adds | Over five days, most of the Lead's token use went on relaying progress messages |
-| Limits: wait for the reset, don't fall back; resume lanes after | Adds | A short-window limit clears within hours; falling back would trade that wait for a different, often weaker, reviewer |
+| Limits: wait for the reset, don't fall back (except where the profile names a reviewer that switches at once); resume lanes after | Adds | A short-window limit clears within hours; falling back would trade that wait for a different, often weaker, reviewer |
 | Fewer CI runs; CI queue gate; reruns only for outside causes | Adds | The self-hosted runner was overloaded; one PR took three runs from a catch-up merge and a late fix |
 | Default profile = the reference project's routes, written as roles with dated ids; account thresholds split out | Replaces the unresolved generic table and the old personal example | A new project starts from routes in daily use; vendors change, so the roles and their order are what carries over |
 
