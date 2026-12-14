@@ -17,7 +17,7 @@ Model names are the ids the reference project dispatched on that date, not a pro
 | Code review, Behaviour tier | Codex (`gpt-6.2-sol`) | Medium round 1; low for a fix-only round or a change under ~100 lines | When Codex weekly use is 60%+: Gemini (high round 1, medium after), then Grok 4.7 |
 | Code review, SENSITIVE | Codex (`gpt-6.2-sol`) | High round 1, medium for rounds 2+ | Codex weekly limit reached or not independent: Gemini high, then Grok 4.7 high |
 | Code review, riskiest kinds, round 1 | Codex (`gpt-6.2-astra`) | **Low**; high only for very sensitive and complex work, on the Lead's call | As SENSITIVE |
-| Escalation | Codex (`gpt-6.2-astra`, low) | One per task | Claude Fable (`claude-fable-5-2`) when Astra can't settle it or Codex weekly use is 60%+ |
+| Escalation | Codex (`gpt-6.2-astra`) | **Low**, one per task; high only for very sensitive and complex work, on the Lead's call, reason named in the report | Claude Fable (`claude-fable-5-2`) when Astra can't settle it or Codex weekly use is 60%+ |
 | Specialist review (email, UI/UX, domain) | Claude sub-agent | Opus by default; Sonnet for an Opus-authored artifact | — |
 
 Skip-tier PRs get no model review. The tiers, the "riskiest kinds" list, and the effort reasoning are in [review-policy.md](review-policy.md). Short-window (5-hour) limits on Claude, Codex or Cursor mean wait for the reset; Gemini's quota out means switch to the fallback at once. Never the vendors' top effort tiers (`xhigh`, `max`) or `-fast` variants without the Lead.

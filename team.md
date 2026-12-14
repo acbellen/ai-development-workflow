@@ -58,7 +58,7 @@ Write the models as roles in `docs/ai/vendors.md`; [model-preferences.md](model-
 | Strong model | Plans, specs, design choices, review-finding decisions, the self-review before a merge ask, anything sensitive, concurrency and ordering bugs | Mechanical edits it could hand off |
 | Mid model | One task of a reviewed plan, mechanical work, UI per the patterns doc, tests, lint, read-only research, docs. Redo on the strong model after two failures, if sensitive, or on a reviewer blocker | Sensitive work, final decisions |
 | Small model | Find-and-report lookups, extracting a failure from a log. Check its result | Code, facts the plan relies on, sensitive work |
-| Escalation | One diagnosis when the same-seam stop fires, a pre-code review of core schemas, permissions, auth or untrusted-input parsers, a race after the strong model failed twice. One per task | Implementation, routine review, a merge gate |
+| Escalation | One diagnosis when the same-seam stop fires, a pre-code review of core schemas, permissions, auth or untrusted-input parsers, a race after the strong model failed twice. One per task, on the strongest model at low effort; high effort only for very sensitive and complex work, on the Lead's call | Implementation, routine review, a merge gate |
 
 Effort: low for the small model and mechanical mid-model tasks, medium for mid-model implementation, high only for strong-model plans, review decisions and sensitive work. Every report names each sub-agent's model.
 
