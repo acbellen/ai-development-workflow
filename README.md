@@ -40,6 +40,7 @@ If you run a lead session plus several long-lived agent sessions on one project,
 - [team.md](team.md): a Lead plus lanes with owned areas, one task per lane, a lane cap, decide-then-veto instead of stalling on questions, handoff notes, dated claims, and how to spend tokens and survive usage limits.
 - [review-policy.md](review-policy.md): SENSITIVE / Behaviour / Skip review tiers, a cost-aware reviewer order, per-vendor review locks, logged reviews, head-sha merge markers, round caps, the same-seam stop, strict blockers, query-timing evidence, and CI hygiene.
 - [operations.md](operations.md): one owner inbox, paste-ready human-only steps, a production guard hook, prompt-free command forms, and the small reference tools behind them.
+- [prompts/agent-board.md](prompts/agent-board.md): a ready-to-paste prompt that builds a local agent board, with an inbox for the human and one status line per agent.
 
 [CHANGES.md](CHANGES.md) lists each practice, what it replaced and why. A single-session project needs none of them.
 
