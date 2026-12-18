@@ -1,5 +1,13 @@
 # What changed and why
 
+## 2026-12-18: a prompt to build the agent board
+
+New file: [prompts/agent-board.md](prompts/agent-board.md).
+
+| Practice | Replaces or adds | Why |
+| -------- | ---------------- | --- |
+| Ready-to-paste prompt for a local agent board (inbox plus agent status) | Adds | `operations.md` describes the inbox and the board but ships no board, so a team adopting the bundle had nowhere to start. A prompt keeps the bundle dependency-free and lets each team build it in the language it already uses |
+
 ## 2026-12-14: running several agents on one project
 
 The bundle was written for one session adding a feature to an existing repo. A project that adopted it then ran a Lead session plus several lane sessions for weeks, with one human owner reviewing PRs and answering a single inbox. These practices came out of that. Each reason below is either something the project recorded at the time or, where nothing was measured, the design reason, worded as such and are now part of the bundle as optional companions. `delivery.md` and the gate are unchanged: one run still follows quick, standard or gated.
